@@ -285,7 +285,7 @@ class ChatViewModel(application: Application) : ViewModel() {
         }
     }
 
-    private fun importModelFile(
+    private suspend fun importModelFile(
         uri: Uri,
         onProgress: (Float) -> Unit,
     ): ImportedModel = withContext(Dispatchers.IO) {
