@@ -41,7 +41,7 @@ jobs:
 
       - name: Build debug APK for pull requests
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
-        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+        run: bash scripts/gradlew-with-diagnostics.sh ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
       - name: Import release signing key into the runner
         if: startsWith(github.ref, 'refs/tags/')
@@ -70,7 +70,7 @@ jobs:
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
-        run: ./gradlew :app:assembleRelease --no-daemon --stacktrace
+        run: bash scripts/gradlew-with-diagnostics.sh ./gradlew :app:assembleRelease --no-daemon --stacktrace
 
       - name: Verify release signature
         if: startsWith(github.ref, 'refs/tags/')
