@@ -1,0 +1,22 @@
+# Android / Gradle
+*.iml
+.gradle/
+local.properties
+.idea/
+.cxx/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+
+# Downloaded native dependency (the CI fetches a pinned archive)
+third_party/llama.cpp/
+third_party/*.tar.gz
+
+# Android signing material must never be committed
+*.keystore
+*.jks
+keystore/
+
+# OS files
+.DS_Store
